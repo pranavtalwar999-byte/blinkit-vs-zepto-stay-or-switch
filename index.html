@@ -111,6 +111,19 @@ h1 .fill,h2 .fill{font-size:13px;padding:4px 9px}
 .ph-card{background:#fff;border:1px solid #eee;border-radius:10px;padding:9px}
 .ph-btn{border-radius:9px;padding:9px;font-weight:700;text-align:center}
 .ph-p{background:#0c831f;color:#fff}.ph-o{border:1.5px solid #ccc}
+.phones-wrap{text-align:center}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.pf{margin:0}.pf figcaption{font-size:11.5px;color:var(--muted);margin-bottom:6px;min-height:30px;line-height:1.3}.pf figcaption b{display:block;color:var(--text);font-size:12px}
+.phone.sm{width:100%;max-width:178px;height:min(48vh,370px);border-radius:24px;padding:6px;font-size:9.5px;transform:none!important}
+.phone.sm .scr{border-radius:18px;text-align:left}
+.phone.sm .ph-top{padding:8px;font-size:10px}.phone.sm .ph-body{padding:6px;gap:5px}.phone.sm .ph-card{padding:6px;border-radius:8px}.phone.sm .ph-btn{padding:6px;border-radius:7px;font-size:9.5px}
+.bagpic{position:relative;height:92px;border-radius:8px;background:#e9e2d4;overflow:hidden}
+.bagpic:before{content:"";position:absolute;left:18%;right:18%;top:34%;bottom:0;background:#f6f1e7;border:1px solid #cfc5b2;border-radius:4px}
+.bagpic .t{position:absolute;width:24px;height:22px;border-radius:50%;background:#d7263d;top:24%}.bagpic .t1{left:32%}.bagpic .t2{left:46%;top:18%}.bagpic .t3{left:58%}
+.bagpic .milk{position:absolute;left:22%;top:12%;width:14px;height:30px;background:#fff;border:1px solid #9bb7d9}
+.bagpic em{position:absolute;left:4px;bottom:3px;font-size:8px;color:#fff;background:rgba(0,0,0,.55);padding:1px 4px;border-radius:3px;font-style:normal}
+.sp{display:grid;grid-template-columns:16px 1fr auto;gap:5px;align-items:center;padding:3px 0;border-bottom:1px dashed #eee}
+.sp i{width:16px;height:16px;border-radius:50%;color:#fff;font-style:normal;font-size:8px;font-weight:700;display:grid;place-items:center}
 .ctag{display:inline-block;margin-bottom:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--text);padding:4px 9px;border-radius:3px}
 
 @media (max-width:900px){
@@ -226,10 +239,10 @@ h1 .fill,h2 .fill{font-size:13px;padding:4px 9px}
 
 <!-- 8 MOCK -->
 <section class="slide" data-cam="7">
- <div class="inner split">
+ <div class="inner split" style="grid-template-columns:1fr 1.05fr;gap:28px">
   <div>
    <div class="kicker a">07 · Mock screen</div>
-   <h2 class="a"><span class="lf">4 of 5</span> users backed "Bring it, don't refund it" when we showed them this screen.</h2>
+   <h2 class="a"><span class="lf">4 of 5</span> users backed "Bring it, don't refund it", our main fix. Here are all three.</h2>
    <div class="label a" style="margin:4px 0 8px">What users told us · why they stayed or left</div>
    <div class="grid g2 a">
     <div class="card quote"><span class="chip c-bk" style="align-self:flex-start">Stayed · Blinkit</span><p>Orders usually arrive within the promised time.</p><div class="who">— Rahul, 21 · 1.5 years</div></div>
@@ -239,18 +252,35 @@ h1 .fill,h2 .fill{font-size:13px;padding:4px 9px}
    </div>
    <div class="card a" style="margin-top:12px;border-left:4px solid var(--teal)"><div class="label">Bonus · concept screen shown to 5 users</div><p style="margin-top:6px;color:var(--text)"><b class="lf">4 of 5 agreed</b> with the idea and praised the choice to get the item instead of a refund. 1 of 5 was not convinced.</p></div>
   </div>
-  <div class="a" style="text-align:center">
-   <span class="ctag">Concept screen · no real logos</span>
-   <div class="phone" role="img" aria-label="Concept screen: missing item with a choice to deliver free or take a refund"><div class="scr">
-    <div class="ph-top" style="text-align:left">Order #48213 · arriving in 6 min</div>
-    <div class="ph-body" style="text-align:left">
-     <div class="ph-card"><b style="color:#d9342b">1 item is missing</b><br>It went out of stock while packing.</div>
-     <div class="ph-card" style="display:flex;justify-content:space-between"><span>Toned milk 500 ml</span><b>₹30</b></div>
-     <div class="ph-card"><b>What should we do?</b><div class="ph-btn ph-p" style="margin-top:7px">Deliver it free in 10 mins</div><div class="ph-btn ph-o" style="margin-top:6px">Take the ₹30 refund</div></div>
-     <div class="ph-card" style="background:#e8f5ea;color:#096a18">Your other 11 items are still on the way.</div>
-     <div style="text-align:center;color:#777">No choice in 2 min? We deliver it.</div>
-    </div>
-   </div></div>
+  <div class="a phones-wrap">
+   <span class="ctag">Concept screens · no real logos</span>
+   <div class="phones">
+    <figure class="pf"><figcaption><b>Fix 1 · picked</b> Bring it, don't refund it</figcaption>
+     <div class="phone sm" role="img" aria-label="Concept screen: missing item, deliver free or take a refund"><div class="scr">
+      <div class="ph-top">Order #48213 · 6 min away</div>
+      <div class="ph-body">
+       <div class="ph-card"><b style="color:#d9342b">1 item is missing</b><br>Out of stock while packing.</div>
+       <div class="ph-card" style="display:flex;justify-content:space-between"><span>Toned milk 500 ml</span><b>₹30</b></div>
+       <div class="ph-card"><b>What should we do?</b><div class="ph-btn ph-p" style="margin-top:5px">Deliver it free in 10 mins</div><div class="ph-btn ph-o" style="margin-top:4px">Take the ₹30 refund</div></div>
+       <div class="ph-card" style="background:#e8f5ea;color:#096a18">Other 11 items still on the way.</div>
+      </div></div></div></figure>
+    <figure class="pf"><figcaption><b>Fix 2</b> Packed &amp; Checked photo</figcaption>
+     <div class="phone sm" role="img" aria-label="Concept screen: packer photo of the bag with 12 of 12 items packed"><div class="scr">
+      <div class="ph-top">Your order is packed</div>
+      <div class="ph-body">
+       <div class="bagpic"><span class="t t1"></span><span class="t t2"></span><span class="t t3"></span><span class="milk"></span><em>Packer photo · 11:40 pm</em></div>
+       <div class="ph-card" style="background:#e8f5ea;color:#096a18"><b>12/12 items packed ✓</b><br>Produce checked by the packer</div>
+       <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px"><div class="ph-btn ph-o">Report issue</div><div class="ph-btn ph-p">Looks good</div></div>
+      </div></div></div></figure>
+    <figure class="pf"><figcaption><b>Fix 3</b> Split order for roommates</figcaption>
+     <div class="phone sm" role="img" aria-label="Concept screen: shared cart split four ways on UPI"><div class="scr">
+      <div class="ph-top">Flat 304 · shared cart</div>
+      <div class="ph-body">
+       <div class="ph-card"><div class="sp"><i style="background:#0c831f">Y</i><span>You</span><b>₹93.50 ✓</b></div><div class="sp"><i style="background:#3b6fd8">R</i><span>Rohan</span><b>₹87.50 ✓</b></div><div class="sp"><i style="background:#9b51e0">A</i><span>Aditya</span><b>₹106.50</b></div><div class="sp"><i style="background:#e07a2f">K</i><span>Karan</span><b>₹90.50</b></div></div>
+       <div class="ph-card">Delivery ₹30 ÷ 4 = <b>₹7.50 each</b></div>
+       <div class="ph-btn ph-p">Send UPI reminder</div>
+      </div></div></div></figure>
+   </div>
   </div>
  </div>
 </section>

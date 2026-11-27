@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blinkit vs Zepto · Stay or Switch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+/* VOICE: a calm workshop brief, findings first, proof under every headline.
+   IDEA: a neighbourhood street at delivery time; two riders race past while the slides make the case.
+   PICTURE: three.js street with shops, map pins and a yellow and a purple delivery rider on scooters.
+   COLOUR and TYPE: paper grey ground, navy ink accents, Blinkit yellow and Zepto purple only for the two apps, rust for the bad moment; IBM Plex Sans and Mono.
+   LAYOUT: full-screen slides, text on the left over a soft shade, bottom bar with dots and arrows. */
+:root{
+  --bg:#F3F2EE; --surface:#FBFAF7; --surface2:#EFEDE7;
+  --text:#1F2632; --muted:#5A6170; --dim:#8A8F99; --line:#E0DDD5; --line2:#CFCBC1;
+  --navy:#1F4E79; --teal:#2F7465; --amber:#A8741C; --rust:#A9503F;
+  --bk:#E5AE00; --bkd:#8C6A00; --zp:#5B2A86;
+  --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(243,242,238,.97) 0%,rgba(243,242,238,.92) 55%,rgba(243,242,238,.55) 100%)}
+#deck{position:fixed;inset:0;z-index:2}
+.slide{position:absolute;inset:0;display:flex;align-items:center;padding:74px 6vw 78px;opacity:0;visibility:hidden;pointer-events:none}
+.slide.active{visibility:visible;pointer-events:auto}
+.inner{width:100%;max-width:1200px;margin:0 auto}
+.kicker{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:16px}
+.kicker:after{content:"";flex:0 0 56px;height:1px;background:var(--navy);opacity:.5}
+h1,h2{font-weight:600;letter-spacing:-.02em;line-height:1.08;color:var(--text)}
+h1{font-size:clamp(40px,5.6vw,82px)}
+h2{font-size:clamp(26px,2.9vw,42px);margin-bottom:18px;max-width:1050px}
+.hl{color:var(--navy)} .lf{color:var(--teal)} .sd{color:var(--rust)} .bk{color:var(--bkd)} .zp{color:var(--zp)}
+.lead{font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:var(--muted);max-width:640px}
+.lead b{color:var(--text);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
+.card h3{font-size:17px;font-weight:600;margin:4px 0 6px}
+.card p{color:var(--muted);line-height:1.5;font-size:14.5px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.label{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.fill{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.02em;padding:2px 8px;border-radius:3px;border:1px dashed var(--amber);color:var(--amber);background:rgba(168,116,28,.07);vertical-align:middle;font-weight:500}
+h1 .fill,h2 .fill{font-size:13px;padding:4px 9px}
+.fill.blk{display:block;margin-top:6px;padding:8px 10px}
+.chip{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:3px;font-weight:500}
+.c-bk{background:var(--bk);color:#1F2632}.c-zp{background:var(--zp);color:#fff}.c-rs{background:var(--rust);color:#fff}
+
+#brand{position:fixed;top:22px;left:6vw;z-index:5;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.logo{width:28px;height:28px;border-radius:4px;background:linear-gradient(135deg,var(--bk) 0 50%,var(--zp) 50% 100%)}
+#hint{position:fixed;top:26px;right:6vw;z-index:5;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+#hud{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 6vw;border-top:1px solid var(--line);background:rgba(243,242,238,.92)}
+#dots{display:flex;gap:6px}
+#dots button{width:18px;height:3px;border:0;background:var(--line2);cursor:pointer;transition:background .3s}
+#dots button.on{background:var(--navy)}
+#count{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.06em}
+.nav{display:flex;gap:6px}
+.nav button{width:38px;height:38px;border-radius:4px;border:1px solid var(--line2);background:var(--surface);color:var(--text);font-size:15px;cursor:pointer}
+.nav button:hover{border-color:var(--navy);color:var(--navy)}
+
+.meta{display:flex;gap:36px;margin-top:30px;flex-wrap:wrap}
+.meta div div:last-child{font-weight:600;margin-top:4px}
+.callout{display:inline-flex;gap:12px;align-items:center;margin-top:26px;padding:12px 16px;border:1px solid var(--rust);border-left:5px solid var(--rust);border-radius:4px;background:var(--surface)}
+.callout b{color:var(--rust)}
+.team{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+
+.user{padding:12px;text-align:left}
+.user .n{font-family:var(--mono);font-size:11.5px;color:var(--navy)}
+.user .w{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pair figure{margin:0}
+.pair img{display:block;width:100%;height:min(29vh,240px);object-fit:cover;object-position:top;border:1px solid var(--line2);border-radius:6px;margin:5px 0}
+.pair.m4 img{height:min(27vh,215px)}
+.pair figcaption{font-size:12px;line-height:1.35;color:var(--muted)}
+.shot{border:1px dashed var(--line2);border-radius:4px;height:min(10vh,80px);display:grid;place-items:center;color:var(--dim);font-family:var(--mono);font-size:11px;margin-top:8px;background:var(--surface2)}
+.withshot{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:start}
+.ss{position:relative;margin:0}
+.withshot .ss img{display:block;width:100%;height:min(44vh,360px);object-fit:cover;object-position:top;border:1px solid var(--line2);border-radius:8px;margin-top:6px;box-shadow:0 18px 30px -18px rgba(31,38,50,.45)}
+.stamp{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-12deg);font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.25;padding:5px 8px;border:2.5px solid currentColor;border-radius:6px;background:rgba(255,255,255,.88);white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.st-bk{color:var(--bkd)}.st-zp{color:var(--zp)}
+.risk{border:2px solid var(--rust);background:rgba(169,80,63,.04)}
+.risk h3{color:var(--rust)}
+
+.formula{padding:4px 20px}
+.formula .fr{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.formula .fr:last-child{border-bottom:0}
+.formula .fk{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.formula .fv{font-size:15px;line-height:1.45}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500;text-align:left;padding:0 0 8px}
+.tbl th:not(:first-child),.tbl td:not(:first-child){text-align:right}
+.tbl td{padding:9px 0;border-top:1px solid var(--line)}
+.tbl tr.win td{font-weight:600;color:var(--teal)}
+.quote{display:flex;flex-direction:column;gap:8px}
+.quote .who{font-size:13px;font-weight:600;color:var(--muted)}
+.ref{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;margin-top:12px}
+.drop{height:150px;border:1px dashed var(--amber);background:rgba(168,116,28,.06);border-radius:6px;display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:11px;color:var(--amber);cursor:pointer;overflow:hidden}
+.drop.over{background:rgba(168,116,28,.16)}.drop img{width:100%;height:100%;object-fit:cover}
+.drop:focus-visible{outline:2px solid var(--navy)}
+.link{margin-top:6px;background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;font:500 12px var(--sans);min-height:28px}
+
+.phone{width:240px;height:min(56vh,470px);border-radius:32px;background:#2A2F38;padding:9px;margin:0 auto;box-shadow:0 30px 60px -30px rgba(31,38,50,.45)}
+.phone .scr{width:100%;height:100%;border-radius:24px;overflow:hidden;background:#fafafa;font-size:11.5px;color:#1c1c1c}
+.ph-top{background:#fff;padding:12px;border-bottom:1px solid #eee;font-weight:700;font-size:12.5px}
+.ph-body{padding:10px;display:grid;gap:8px}
+.ph-card{background:#fff;border:1px solid #eee;border-radius:10px;padding:9px}
+.ph-btn{border-radius:9px;padding:9px;font-weight:700;text-align:center}
+.ph-p{background:#0c831f;color:#fff}.ph-o{border:1.5px solid #ccc}
+.ctag{display:inline-block;margin-bottom:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--text);padding:4px 9px;border-radius:3px}
+
+@media (max-width:900px){
+  .g2,.g3,.g5,.split{grid-template-columns:1fr}
+  .slide{align-items:flex-start;overflow-y:auto;padding-top:70px;padding-bottom:90px}
+  .shade{background:rgba(243,242,238,.92)}
+  #hint{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="shade"></div>
+<div id="brand"><div class="logo"></div>Blinkit vs Zepto</div>
+<div id="hint">Workshop 4 · Stay or Switch · Nov 2026</div>
+
+<main id="deck">
+
+<!-- 1 COVER -->
+<section class="slide" data-cam="0">
+ <div class="inner">
+  <div class="kicker a">Pair 006 · Team Stark Protocol</div>
+  <h1 class="a">When an item goes missing,<br>users want <span class="hl">the item, not a refund.</span></h1>
+  <p class="lead a" style="margin-top:20px"><b class="bk">Blinkit</b> and <b class="zp">Zepto</b> both refund a missing item. We talked to 10 real users to find the moment people decide to stay or switch, and designed one change that keeps them.</p>
+  <div class="meta a">
+   <div><div class="label">Pair</div><div>Blinkit vs Zepto</div></div>
+   <div><div class="label">Users</div><div>10 · 5 stayed, 5 switched</div></div>
+   <div><div class="label">Our change</div><div>Bring it, don't refund it</div></div>
+  </div>
+  <div class="callout a"><b>First in India?</b><span>We couldn't find a 10-minute app doing this yet.</span></div>
+  <div class="a" style="margin-top:22px"><div class="label">Team</div><div class="team" style="gap:22px;font-weight:600;font-size:15.5px"><span>Seimon Nama</span><span>Lokshit Tuteja</span><span>Pranav Talwar</span><span>Kartikey Trivedi</span><span>Anshika Goyal</span></div></div>
+ </div>
+</section>
+
+<!-- 2 PAIR + USERS -->
+<section class="slide" data-cam="1">
+ <div class="inner">
+  <div class="kicker a">01 · The pair and our users</div>
+  <h2 class="a">Both apps do one job: groceries at the door in 10 minutes. We spoke to 5 who stayed and 5 who switched.</h2>
+  <div class="grid g5" id="users"></div>
+  <p class="label a" style="margin-top:12px"><span class="chip c-bk">Stayed</span> 6+ months &nbsp; <span class="chip c-zp">Switched</span> in the last 12 months &nbsp;· max 2 friends or classmates</p>
+ </div>
+</section>
+
+<!-- 3 MOMENTS 1-3 -->
+<section class="slide" data-cam="2">
+ <div class="inner">
+  <div class="kicker a">02 · Moments 1 to 3</div>
+  <h2 class="a">Blinkit opens on a sale, Zepto opens on deals. Both sign you up with just a phone number and OTP.</h2>
+  <div class="grid g3" id="m13"></div>
+  <p class="label a" style="margin-top:8px">Screenshots from our own phones, 27 Nov · addresses and order IDs blurred</p>
+ </div>
+</section>
+
+<!-- 4 MOMENTS 4-6 -->
+<section class="slide" data-cam="3">
+ <div class="inner">
+  <div class="kicker a">03 · Moments 4 to 6</div>
+  <h2 class="a">Moment 5: a missing item ends in a refund, <span class="sd">never the item.</span></h2>
+  <div class="grid" style="grid-template-columns:1fr 1.15fr 1fr;align-items:start">
+   <div class="card a"><div class="label">Moment 4</div><h3>Coming back</h3><p>What pulls me back tomorrow?</p>
+    <div class="pair m4"><figure><span class="chip c-bk">Blinkit</span><img src="img/m4-blinkit-ambulance.jpg" alt="Blinkit ambulance in 9 minutes"><figcaption>More than groceries: an ambulance in 9 min, free in emergencies.</figcaption></figure><figure><span class="chip c-zp">Zepto</span><img src="img/m4-zepto-home.jpg" alt="Zepto home with free delivery from ₹49"><figcaption>Free delivery from ₹49 and ₹5 fresh items every day.</figcaption></figure></div></div>
+   <div class="card risk a"><div class="label" style="color:var(--rust)">Moment 5 · where users leave</div><h3>The bad moment</h3><p>Our own support chats: when something goes wrong, the bot offers a refund at best, never the item.</p>
+    <div class="pair m4"><figure><span class="chip c-bk">Blinkit</span><img style="object-position:bottom" src="img/m5-blinkit-chat.jpg" alt="Blinkit support chat: no replacement for the missing jam, refund offered instead"><figcaption>Jam missing: "unable to arrange a replacement", refund instead.</figcaption></figure><figure><span class="chip c-zp">Zepto</span><img style="object-position:bottom" src="img/m5-zepto-chat.jpg" alt="Zepto support chat: refund refused for melted ice cream"><figcaption>Ice cream melted: refund refused after a photo check.</figcaption></figure></div></div>
+   <div class="card a"><div class="label">Moment 6</div><h3>Leaving</h3><p>What would I lose?</p>
+    <div class="pair m4"><figure class="ss"><span class="chip c-bk">Blinkit</span><img src="img/blinkit-use.jpg" alt="Blinkit order summary with Repeat Order"><span class="stamp st-bk">Familiarity<br>&amp; trust</span><figcaption>Order history and one-tap Repeat Order.</figcaption></figure><figure class="ss"><span class="chip c-zp">Zepto</span><img src="img/m4-zepto-deals.jpg" alt="Zepto deals for you"><span class="stamp st-zp">Savings<br>&amp; deals</span><figcaption>Daily deals and cheap ₹9 to ₹29 stores.</figcaption></figure></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 WHY STAY -->
+<section class="slide" data-cam="4">
+ <div class="inner">
+  <div class="kicker a">04 · Why they stay</div>
+  <h2 class="a">Trust holds people in, <span class="bk">2 of 10</span>: their orders arrive on time and support sorts out problems.</h2>
+  <div class="grid g3" id="stay"></div>
+  <p class="label a" style="margin-top:12px">Also mentioned: product availability, 1 / 10 (Sneha, 25 · 1 year) · Users counted once per reason</p>
+ </div>
+</section>
+
+<!-- 6 WHY SWITCH -->
+<section class="slide" data-cam="5">
+ <div class="inner">
+  <div class="kicker a">05 · Why they switch</div>
+  <h2 class="a">Price and offers, <span class="zp">3 of 10</span>. All 5 switchers left Blinkit for Zepto.</h2>
+  <div class="grid g3" id="switch"></div>
+  <div class="card a" style="margin-top:12px;border-left:4px solid var(--rust)"><div class="label">Also mentioned · where most switchers left</div><div style="margin-top:6px">Better overall experience, 1 / 10 (Vikram, 31). Most switchers left at <b>moment 3, first real use</b>: Zepto's bill or delivery time looked better.</div></div>
+ </div>
+</section>
+
+<!-- 7 CHANGE -->
+<section class="slide" data-cam="6">
+ <div class="inner">
+  <div class="kicker a">06 · Our one change · Stop the leak</div>
+  <h2 class="a"><span class="hl">"Bring it, don't refund it"</span>: when an item is missing, you choose free delivery in 10 minutes or the refund.</h2>
+  <div class="grid" style="grid-template-columns:1.05fr 1fr;gap:16px;align-items:start">
+   <div class="card formula a">
+    <div class="fr"><div class="fk">How might we</div><div class="fv">…keep a customer whose order arrived with something missing?</div></div>
+    <div class="fr"><div class="fk">For</div><div class="fv">Anyone ordering for a need right now: milk, medicine, baby food</div></div>
+    <div class="fr"><div class="fk">Moment</div><div class="fv">5 · the bad moment</div></div>
+    <div class="fr"><div class="fk">Type</div><div class="fv">Stop the leak</div></div>
+    <div class="fr"><div class="fk">Is it new?</div><div class="fv">Both apps default to a refund. We couldn't find a 10-minute app in India that offers to bring the item instead. Checked on 26 Nov.</div></div>
+   </div>
+   <div>
+    <div class="card a">
+     <div class="label" style="display:flex;justify-content:space-between"><span>3 ideas, scored 1 to 3</span><span>our scores</span></div>
+     <table class="tbl" style="margin-top:8px"><tr><th>Idea</th><th>Fixes</th><th>Noticed</th><th>Build</th><th>Total</th></tr><tbody id="ideas"></tbody></table>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 MOCK -->
+<section class="slide" data-cam="7">
+ <div class="inner split">
+  <div>
+   <div class="kicker a">07 · Mock screen</div>
+   <h2 class="a"><span class="lf">4 of 5</span> users backed "Bring it, don't refund it" when we showed them this screen.</h2>
+   <div class="label a" style="margin:4px 0 8px">What users told us · why they stayed or left</div>
+   <div class="grid g2 a">
+    <div class="card quote"><span class="chip c-bk" style="align-self:flex-start">Stayed · Blinkit</span><p>Orders usually arrive within the promised time.</p><div class="who">— Rahul, 21 · 1.5 years</div></div>
+    <div class="card quote"><span class="chip c-bk" style="align-self:flex-start">Stayed · Blinkit</span><p>Comfortable with its service and customer support.</p><div class="who">— Karan, 30 · 3 years</div></div>
+    <div class="card quote"><span class="chip c-zp" style="align-self:flex-start">Switched → Zepto</span><p>More attractive promotional offers.</p><div class="who">— Rohan, 24</div></div>
+    <div class="card quote"><span class="chip c-zp" style="align-self:flex-start">Switched → Zepto</span><p>Better deals on frequently purchased items.</p><div class="who">— Aditya, 22</div></div>
+   </div>
+   <div class="card a" style="margin-top:12px;border-left:4px solid var(--teal)"><div class="label">Bonus · concept screen shown to 5 users</div><p style="margin-top:6px;color:var(--text)"><b class="lf">4 of 5 agreed</b> with the idea and praised the choice to get the item instead of a refund. 1 of 5 was not convinced.</p></div>
+  </div>
+  <div class="a" style="text-align:center">
+   <span class="ctag">Concept screen · no real logos</span>
+   <div class="phone" role="img" aria-label="Concept screen: missing item with a choice to deliver free or take a refund"><div class="scr">
+    <div class="ph-top" style="text-align:left">Order #48213 · arriving in 6 min</div>
+    <div class="ph-body" style="text-align:left">
+     <div class="ph-card"><b style="color:#d9342b">1 item is missing</b><br>It went out of stock while packing.</div>
+     <div class="ph-card" style="display:flex;justify-content:space-between"><span>Toned milk 500 ml</span><b>₹30</b></div>
+     <div class="ph-card"><b>What should we do?</b><div class="ph-btn ph-p" style="margin-top:7px">Deliver it free in 10 mins</div><div class="ph-btn ph-o" style="margin-top:6px">Take the ₹30 refund</div></div>
+     <div class="ph-card" style="background:#e8f5ea;color:#096a18">Your other 11 items are still on the way.</div>
+     <div style="text-align:center;color:#777">No choice in 2 min? We deliver it.</div>
+    </div>
+   </div></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<div id="hud">
+ <div id="dots"></div>
+ <div id="count">01 / 08</div>
+ <div class="nav"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ---------- content ---------- */
+const USERS=[
+ {n:'Rahul',a:21,w:'Blinkit · 1.5 years · on-time delivery'},
+ {n:'Sneha',a:25,w:'Blinkit · 1 year · finds her preferred brands'},
+ {n:'Arjun',a:28,w:'Blinkit · 2 years · easy, smooth ordering'},
+ {n:'Priya',a:23,w:'Blinkit · offers and discounts'},
+ {n:'Karan',a:30,w:'Blinkit · 3 years · trusts its service and support'},
+ {n:'Aditya',a:22,w:'Blinkit → Zepto · better deals on regular items'},
+ {n:'Neha',a:26,w:'Blinkit → Zepto · faster delivery in her area'},
+ {n:'Rohan',a:24,w:'Blinkit → Zepto · better discounts'},
+ {n:'Ananya',a:27,w:'Blinkit → Zepto · more of her regular products'},
+ {n:'Vikram',a:31,w:'Blinkit → Zepto · interface, offers, ordering'}];
+$('users').innerHTML=[...Array(10)].map((_,i)=>{const st=i<5,u=USERS[i];return `<div class="card user a"><div class="n">User ${String(i+1).padStart(2,'0')}</div><div style="margin-top:6px"><span class="chip ${st?'c-bk':'c-zp'}">${st?'Stayed':'Switched'}</span></div>${u?`<div style="margin-top:8px;font-weight:600">${u.n}, ${u.a}</div><div class="w">${u.w}</div>`:`<div style="margin-top:8px"><span class="fill">first name</span></div><div class="w">who they are · which app · how long</div>`}</div>`}).join('');
+const M13=[
+ ['Moment 1 · First open','blinkit-open','A Black Friday sale fills the first screen. Search on top, "9 minutes" ETA.','zepto-open','Search on top, "11 minutes" ETA, ₹5 fresh deals, free delivery from ₹49.'],
+ ['Moment 2 · Sign-up','blinkit-signup','Phone and OTP, or one tap "Login with Zomato" with saved addresses.','zepto-signup','Phone and OTP only. "Skip" lets you browse before signing up.'],
+ ['Moment 3 · First real use','blinkit-use','2 items, free delivery, ₹2 handling. Bill ₹142.','zepto-use','4 items, arrived in 13 mins, no fees. Bill ₹104.']];
+$('m13').innerHTML=M13.map(([t,bi,bl,zi,zl])=>`<div class="card a"><div class="label">${t}</div><div class="pair"><figure><span class="chip c-bk">Blinkit</span><img src="img/${bi}.jpg" alt="Blinkit: ${t}"><figcaption>${bl}</figcaption></figure><figure><span class="chip c-zp">Zepto</span><img src="img/${zi}.jpg" alt="Zepto: ${t}"><figcaption>${zl}</figcaption></figure></div></div>`).join('');
+const reasons=c=>[1,2,3].map(n=>`<div class="card quote a"><div class="label">Reason ${n}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="fill">reason</span><span class="chip ${c}">__ / 10</span></div><span class="fill blk">real quote</span><div class="who">— <span class="fill">first name</span></div></div>`).join('');
+const ST=[['Trust and reliable service','2 / 10','Orders usually arrive within the promised time. Comfortable with the service and customer support.','Rahul, 21 · 1.5 years  ·  Karan, 30 · 3 years'],['Offers and value','1 / 10','Finds the overall order value worthwhile.','Priya, 23'],['Easy to use','1 / 10','Easy ordering and smooth navigation.','Arjun, 28 · 2 years']];
+$('stay').innerHTML=ST.map(([r,c,w,u],i)=>`<div class="card quote a"><div class="label">#${i+1} · stayed with Blinkit</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:17px">${r}</b><span class="chip c-bk">${c}</span></div><p>${w}</p><div class="who">— ${u}</div></div>`).join('');
+const SW=[['Price and offers','3 / 10','Better deals on regular items and more attractive promotional offers.','Rohan, 24  ·  Aditya, 22  ·  Vikram, 31'],['Product availability','1 / 10','Found more of her regularly bought products on Zepto.','Ananya, 27'],['Faster delivery','1 / 10','Orders consistently arrived sooner in her locality.','Neha, 26']];
+$('switch').innerHTML=SW.map(([r,c,w,u],i)=>`<div class="card quote a"><div class="label">#${i+1} · Blinkit → Zepto</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:17px">${r}</b><span class="chip c-zp">${c}</span></div><p>${w}</p><div class="who">— ${u}</div></div>`).join('');
+$('ideas').innerHTML=[["Bring it, don't refund it",3,3,2],['Packed & Checked photo',3,2,2],['Split order',1,2,3]].map(([n,a,b,c],i)=>`<tr class="${i?'':'win'}"><td>${i?'':'✓ '}${n}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${a+b+c}</td></tr>`).join('');
+
+/* ---------- photo slots (stay in this browser only) ---------- */
+document.querySelectorAll('.drop').forEach(drop=>{
+ const key=drop.dataset.key,fi=drop.querySelector('input'),pic=drop.querySelector('img'),hint=drop.querySelector('.hint'),clr=document.querySelector(`.clr[data-for="${key}"]`);
+ const show=u=>{if(u){pic.src=u;pic.hidden=false;hint.hidden=true;clr.hidden=false}else{pic.hidden=true;pic.removeAttribute('src');hint.hidden=false;clr.hidden=true}};
+ try{show(localStorage.getItem(key))}catch(e){}
+ const take=f=>{if(!f||!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,500/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.85);show(u);try{localStorage.setItem(key,u)}catch(e){}};im.src=r.result};r.readAsDataURL(f)};
+ fi.onchange=()=>take(fi.files[0]);
+ drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();fi.click()}});
+ ['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+ ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+ drop.addEventListener('drop',e=>take(e.dataTransfer.files[0]));
+ clr.onclick=()=>{show(null);fi.value='';try{localStorage.removeItem(key)}catch(e){}};
+});
+
+/* ---------- 3D street with two delivery riders ---------- */
+const hasGL=typeof THREE!=='undefined';
+const camT={x:7,y:4.5,z:15,lx:0,ly:1,lz:0},mouse={x:0,y:0};
+const cams=[
+ {x:7,y:4.5,z:15,lx:0,ly:1,lz:0},{x:-6,y:3.2,z:9,lx:-1,ly:1,lz:-3},{x:0,y:11,z:13,lx:0,ly:0,lz:-3},
+ {x:8,y:3,z:3,lx:1,ly:1,lz:-5},{x:-7,y:4,z:-3,lx:0,ly:1,lz:-8},{x:6,y:6,z:-8,lx:0,ly:1,lz:-14},
+ {x:-4,y:2.6,z:6,lx:0,ly:1.2,lz:-2},{x:0,y:16,z:20,lx:0,ly:0,lz:-6}];
+if(hasGL){
+ const R=new THREE.WebGLRenderer({canvas:$('bg'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);R.setClearColor(0xF3F2EE);
+ const S=new THREE.Scene();S.fog=new THREE.Fog(0xF3F2EE,16,55);
+ const C=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,200);C.position.set(7,4.5,15);
+ S.add(new THREE.HemisphereLight(0xffffff,0xd9d4c8,.85));const sun=new THREE.DirectionalLight(0xfff6e8,.6);sun.position.set(8,14,6);S.add(sun);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({color:0xE9E6DF,roughness:1}));ground.rotation.x=-Math.PI/2;S.add(ground);
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(6,90),new THREE.MeshStandardMaterial({color:0xD8D4CB,roughness:1}));road.rotation.x=-Math.PI/2;road.position.set(0,.01,-10);S.add(road);
+ for(let z=30;z>-55;z-=4){const d=new THREE.Mesh(new THREE.PlaneGeometry(.18,1.6),new THREE.MeshBasicMaterial({color:0xF3F2EE}));d.rotation.x=-Math.PI/2;d.position.set(0,.02,z);S.add(d)}
+ const grid=new THREE.GridHelper(120,60,0xDDD9D0,0xE3E0D9);grid.position.y=.005;S.add(grid);
+ const cv=document.createElement('canvas');cv.width=128;cv.height=32;const cx=cv.getContext('2d');for(let i=0;i<8;i++){cx.fillStyle=i%2?'#EDE4D3':'#B4614F';cx.fillRect(i*16,0,16,32)}
+ const awTex=new THREE.CanvasTexture(cv);
+ const wallCols=[0xF7F5F0,0xE8E3D8,0xDCD6CA,0xEFEBE3],signCols=[0x1F4E79,0xE5AE00,0x5B2A86,0x2F7465];
+ const pins=[];let k=0;
+ for(let side=-1;side<=1;side+=2){for(let z=22;z>-50;z-=4.2){
+  const g=new THREE.Group(),h=2+Math.random()*2.6,w=3.4;
+  const wall=new THREE.Mesh(new THREE.BoxGeometry(w,h,3),new THREE.MeshStandardMaterial({color:wallCols[k%4],roughness:.9}));wall.position.y=h/2;g.add(wall);
+  const door=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.2),new THREE.MeshBasicMaterial({color:0x8A9BAE}));door.position.set(0,.75,1.51);g.add(door);
+  const aw=new THREE.Mesh(new THREE.BoxGeometry(w*.92,.08,1.1),new THREE.MeshStandardMaterial({map:awTex}));aw.position.set(0,1.75,1.9);aw.rotation.x=.35;g.add(aw);
+  const sign=new THREE.Mesh(new THREE.BoxGeometry(w*.7,.35,.08),new THREE.MeshBasicMaterial({color:signCols[k%4]}));sign.position.set(0,h<2.4?h-.25:2.15,1.55);g.add(sign);
+  g.position.set(side*5.2,0,z);g.rotation.y=side<0?Math.PI/2:-Math.PI/2;S.add(g);k++;
+  if(Math.random()<.45){const col=k%2?0xE5AE00:0x5B2A86,pin=new THREE.Group();
+   const head=new THREE.Mesh(new THREE.SphereGeometry(.36,24,16),new THREE.MeshBasicMaterial({color:col}));const tip=new THREE.Mesh(new THREE.ConeGeometry(.24,.56,16),new THREE.MeshBasicMaterial({color:col}));tip.rotation.x=Math.PI;tip.position.y=-.4;pin.add(head,tip);
+   pin.position.set(side*5.2,h+1.4,z);pin.userData={base:h+1.4,ph:Math.random()*6};S.add(pin);pins.push(pin)}
+ }}
+ /* delivery rider on a scooter, coloured per app (no logos) */
+ const rider=(col)=>{const g=new THREE.Group(),M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.6});
+  const wheel=()=>{const w=new THREE.Mesh(new THREE.TorusGeometry(.32,.12,10,20),M(0x222222));w.rotation.y=Math.PI/2;return w};
+  const fw=wheel();fw.position.set(0,.32,.9);const bw=wheel();bw.position.set(0,.32,-.7);
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(.5,.18,1.5),M(0xf2f2f2));deck.position.set(0,.55,.1);
+  const body=new THREE.Mesh(new THREE.BoxGeometry(.55,.5,.8),M(col));body.position.set(0,.85,-.35);
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1,8),M(0x333333));stem.position.set(0,1,.85);stem.rotation.x=-.25;
+  const bar=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.8,8),M(0x333333));bar.rotation.z=Math.PI/2;bar.position.set(0,1.45,.75);
+  const torso=new THREE.Mesh(new THREE.BoxGeometry(.5,.7,.35),M(col));torso.position.set(0,1.55,-.05);torso.rotation.x=.25;
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.24,16,12),M(col));head.position.set(0,2.08,.08);
+  const visor=new THREE.Mesh(new THREE.BoxGeometry(.36,.12,.1),M(0x1F2632));visor.position.set(0,2.08,.3);
+  const box=new THREE.Mesh(new THREE.BoxGeometry(.8,.75,.75),M(col));box.position.set(0,1.55,-.75);
+  const legs=new THREE.Mesh(new THREE.BoxGeometry(.45,.4,.6),M(0x2A2F38));legs.position.set(0,1.05,.1);
+  g.add(fw,bw,deck,body,stem,bar,torso,head,visor,box,legs);g.userData={fw,bw};return g};
+ const riders=[{o:rider(0xE5AE00),x:-1.4,z:20,v:7.5,dir:-1},{o:rider(0x5B2A86),x:1.4,z:-40,v:6.8,dir:1}];
+ riders.forEach(r=>{r.o.position.set(r.x,0,r.z);r.o.rotation.y=r.dir<0?Math.PI:0;S.add(r.o)});
+ addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+ addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
+ const look=new THREE.Vector3(0,1,0),clock=new THREE.Clock(),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ (function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  if(!rm){pins.forEach(p=>p.position.y=p.userData.base+Math.sin(t*1.1+p.userData.ph)*.15);
+   riders.forEach(r=>{r.o.position.z+=r.dir*r.v*dr(r)*dt;if(r.dir<0&&r.o.position.z<-50)r.o.position.z=26;if(r.dir>0&&r.o.position.z>26)r.o.position.z=-50;
+    r.o.position.y=Math.abs(Math.sin(t*9+r.x))*.04;r.o.userData.fw.rotation.x+=r.v*dt*3;r.o.userData.bw.rotation.x+=r.v*dt*3})}
+  C.position.x+=((camT.x+mouse.x*.8)-C.position.x)*.035;C.position.y+=((camT.y-mouse.y*.5)-C.position.y)*.035;C.position.z+=(camT.z-C.position.z)*.035;
+  look.x+=(camT.lx-look.x)*.035;look.y+=(camT.ly-look.y)*.035;look.z+=(camT.lz-look.z)*.035;C.lookAt(look);R.render(S,C)})();
+ function dr(){return 1}
+}
+
+/* ---------- deck ---------- */
+const G=window.gsap,slides=[...document.querySelectorAll('.slide')],dots=$('dots');
+slides.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
+let cur=-1;
+function go(n){
+ if(n<0||n>=slides.length||n===cur)return;
+ const prev=slides[cur];cur=n;const s=slides[n];
+ if(G){if(prev)G.to(prev,{opacity:0,duration:.4,onComplete:()=>prev.classList.remove('active')});
+  s.classList.add('active');G.fromTo(s,{opacity:0},{opacity:1,duration:.5,delay:prev?.2:0});
+  G.fromTo(s.querySelectorAll('.a'),{y:18,opacity:0},{y:0,opacity:1,duration:.7,stagger:.05,ease:'power3.out',delay:prev?.3:.1});
+  if(s.querySelector('.phone'))G.fromTo(s.querySelector('.phone'),{rotateY:-35,rotateX:10,y:40},{rotateY:-8,rotateX:4,y:0,duration:1.4,ease:'power3.out',delay:.3})}
+ else{if(prev){prev.classList.remove('active');prev.style.opacity=0}s.classList.add('active');s.style.opacity=1}
+ [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===n));
+ $('count').textContent=String(n+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ Object.assign(camT,cams[+s.dataset.cam]||cams[0]);
+ try{history.replaceState(null,'','#s'+(n+1))}catch(e){}
+}
+$('next').onclick=()=>go(cur+1);$('prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.drop'))return;if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+let wl=0;addEventListener('wheel',e=>{if(innerWidth<900)return;const t=Date.now();if(t-wl<900||Math.abs(e.deltaY)<20)return;wl=t;go(cur+(e.deltaY>0?1:-1))},{passive:true});
+let tx=0,ty=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true});
+const ph=document.querySelector('.phone');if(ph)ph.parentElement.style.perspective='1200px';
+const m=location.hash.match(/^#s(\d+)$/);go(m?Math.min(slides.length,Math.max(1,+m[1]))-1:0);
+}
+</script>
+</body>
+</html>

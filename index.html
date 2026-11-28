@@ -83,9 +83,9 @@ h1 .fill,h2 .fill{font-size:13px;padding:4px 9px}
 .withshot .ss img{display:block;width:100%;height:min(44vh,360px);object-fit:cover;object-position:top;border:1px solid var(--line2);border-radius:8px;margin-top:6px;box-shadow:0 18px 30px -18px rgba(31,38,50,.45)}
 .stamp{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-12deg);font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.25;padding:5px 8px;border:2.5px solid currentColor;border-radius:6px;background:rgba(255,255,255,.88);white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .st-bk{color:var(--bkd)}.st-zp{color:var(--zp)}
-.charts .card{padding:12px 14px;margin:0}.charts svg{display:block;width:100%;height:min(17vh,150px);margin-top:6px}
-.charts figcaption{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
-.charts text{font-family:var(--sans);font-size:12px;fill:var(--muted)}.charts text.v{font-weight:600;fill:var(--text);font-size:13px}
+.charts .card{padding:12px 16px;margin:0}.charts svg{display:block;width:100%;height:min(15vh,132px);margin-top:6px}.charts .tk{font-size:clamp(17px,1.5vw,21px);font-weight:700;color:var(--text);margin-bottom:2px}
+.charts figcaption{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.35}
+.charts text{font-family:var(--sans);font-size:17px;fill:var(--text)}.charts text.n{font-weight:600}.charts text.v{font-weight:800;font-size:19px}
 .rival{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:6px 0 18px;max-width:1000px}
 .rival .side{padding:clamp(18px,2.6vw,30px) clamp(22px,3vw,40px);min-height:clamp(150px,22vh,210px);display:flex;flex-direction:column;justify-content:space-between}
 .rival .sbk{background:var(--bk);color:#1F2632;clip-path:polygon(0 0,100% 0,93% 100%,0 100%);border-radius:10px 0 0 10px}
@@ -210,7 +210,7 @@ h1 .fill,h2 .fill{font-size:13px;padding:4px 9px}
   <div class="kicker a">04 · Why they stay</div>
   <h2 class="a">Trust holds people in, <span class="bk">2 of 10</span>: their orders arrive on time and support sorts out problems.</h2>
   <div class="grid g3" id="stay"></div>
-  <p class="label a" style="margin-top:12px">Also mentioned: product availability, 1 / 10 (Sneha, 25 · 1 year) · Users counted once per reason</p>
+  <p class="label a" style="margin-top:12px">Also mentioned: offers and value, 1 / 10 (Priya, 23) · Users counted once per reason</p>
  </div>
 </section>
 
@@ -220,7 +220,7 @@ h1 .fill,h2 .fill{font-size:13px;padding:4px 9px}
   <div class="kicker a">05 · Why they switch</div>
   <h2 class="a">Price and offers, <span class="zp">3 of 10</span>. All 5 switchers left Blinkit for Zepto.</h2>
   <div class="grid g3" id="switch"></div>
-  <div class="card a" style="margin-top:12px;border-left:4px solid var(--rust)"><div class="label">Also mentioned · where most switchers left</div><div style="margin-top:6px">Better overall experience, 1 / 10 (Vikram, 31). Most switchers left at <b>moment 3, first real use</b>: Zepto's bill or delivery time looked better.</div></div>
+  <div class="card a" style="margin-top:12px;border-left:4px solid var(--rust)"><div class="label">Also mentioned · where most switchers left</div><div style="margin-top:6px">Product availability, 1 / 10 (Ananya, 27). Most switchers left at <b>moment 3, first real use</b>: Zepto's bill or delivery time looked better.</div></div>
  </div>
 </section>
 
@@ -247,11 +247,26 @@ h1 .fill,h2 .fill{font-size:13px;padding:4px 9px}
  </div>
 </section>
 
+<!-- 9 APPENDIX: MARKET DATA -->
+<section class="slide" data-cam="5">
+ <div class="inner">
+  <div class="kicker a">07 · The market behind the moments</div>
+  <h2 class="a" style="font-size:clamp(24px,2.5vw,36px)">Blinkit is bigger and breaking even. Zepto wins switchers on <span class="zp">fees</span>, not prices.</h2>
+  <div class="grid g2 charts">
+   <figure class="card a"><div class="tk">Blinkit leads, and <span class="bk">both</span> are growing</div><div class="label">Share of orders among the 3 apps, FY26 (change since FY24)</div><svg id="c1" viewBox="0 0 520 132" role="img" aria-label="Blinkit 46.6% up 6.9 points, Zepto 32.5% up 6.5, Instamart 20.9% down 13.4"></svg><figcaption>Zepto DRHP via Apparel Resources</figcaption></figure>
+   <figure class="card a"><div class="tk">Blinkit gets <span class="bk">~1M more</span> orders a day</div><div class="label">Estimated orders a day, Aug 2026</div><svg id="c2" viewBox="0 0 520 132" role="img" aria-label="Blinkit about 3.5 million, Zepto about 2.5 million, Instamart about 1.4 million orders a day"></svg><figcaption>Datum Intelligence via Entrepreneur India</figcaption></figure>
+   <figure class="card a"><div class="tk">Zepto is <span class="zp">₹24 cheaper</span> on a small cart</div><div class="label">Fees on a cart under ₹99, Nov 2025</div><svg id="c3" viewBox="0 0 520 132" role="img" aria-label="Fees: Blinkit ₹54, Zepto ₹30, Instamart ₹55"></svg><figcaption>Financial Express, Best Media Info</figcaption></figure>
+   <figure class="card a"><div class="tk">Only Blinkit <span class="bk">breaks even</span></div><div class="label">Adjusted EBITDA margin, Jan–Mar 2026</div><svg id="c4" viewBox="0 0 520 132" role="img" aria-label="Blinkit 0%, Zepto minus 16%, Instamart minus 15%"></svg><figcaption>DAM Capital via Business Today · Zepto needs ~3,000 orders per store a day (now 2,140)</figcaption></figure>
+  </div>
+  <p class="label a" style="margin-top:8px">Also: dark stores 2,751 vs 1,139 · FY26 orders 916.6M vs 640.2M · gross profit 27% vs 18% of net revenue · Zepto FY26 net loss ₹5,905 cr. From our teardown, 26 Nov 2026.</p>
+ </div>
+</section>
+
 <!-- 8 MOCK -->
 <section class="slide" data-cam="7">
  <div class="inner split" style="grid-template-columns:1fr 1.05fr;gap:28px">
   <div>
-   <div class="kicker a">07 · Mock screen</div>
+   <div class="kicker a">08 · Mock screen</div>
    <h2 class="a"><span class="lf">4 of 5</span> users backed "Bring it, don't refund it", our main fix. Here are all three.</h2>
    <div class="label a" style="margin:4px 0 8px">What users told us · why they stayed or left</div>
    <div class="grid g2 a">
@@ -296,20 +311,7 @@ h1 .fill,h2 .fill{font-size:13px;padding:4px 9px}
 </section>
 
 
-<!-- 9 APPENDIX: MARKET DATA -->
-<section class="slide" data-cam="5">
- <div class="inner">
-  <div class="kicker a">08 · Appendix · The market behind the moments</div>
-  <h2 class="a" style="font-size:clamp(24px,2.5vw,36px)">Blinkit is bigger and breaking even. Zepto wins switchers on <span class="zp">fees</span>, not prices.</h2>
-  <div class="grid g2 charts">
-   <figure class="card a"><div class="label">Share of orders among the three, FY24 → FY26</div><svg id="c1" viewBox="0 0 520 150" role="img" aria-label="Blinkit 39.7% to 46.6%, Zepto 26.0% to 32.5%, Instamart 34.3% to 20.9%"></svg><figcaption>Instamart lost 13 points; Blinkit and Zepto both gained. Zepto DRHP via Apparel Resources.</figcaption></figure>
-   <figure class="card a"><div class="label">Estimated orders a day, Aug 2026 (range)</div><svg id="c2" viewBox="0 0 520 150" role="img" aria-label="Blinkit 3.4 to 3.6 million, Zepto 2.4 to 2.6 million, Instamart 1.3 to 1.45 million orders a day"></svg><figcaption>Blinkit handles about 1 million more orders a day. Datum Intelligence via Entrepreneur India.</figcaption></figure>
-   <figure class="card a"><div class="label">Fees on a cart under ₹99, Nov 2025</div><svg id="c3" viewBox="0 0 520 150" role="img" aria-label="Blinkit ₹54 in fees, Zepto ₹30, Instamart ₹54.8"></svg><figcaption>The ₹24 gap on small top-ups is why price switchers move. Financial Express, Best Media Info.</figcaption></figure>
-   <figure class="card a"><div class="label">Orders per store a day vs adjusted EBITDA, Jan–Mar 2026</div><svg id="c4" viewBox="0 0 520 150" role="img" aria-label="Blinkit 1,425 orders per store at 0%, Zepto 2,140 at minus 16%, Instamart 1,093 at minus 15%"></svg><figcaption>Only Blinkit is at break-even; Zepto needs ~3,000 orders per store. DAM Capital via Business Today.</figcaption></figure>
-  </div>
-  <p class="label a" style="margin-top:8px">Also: dark stores 2,751 vs 1,139 · FY26 orders 916.6M vs 640.2M · gross profit 27% vs 18% of net revenue · Zepto FY26 net loss ₹5,905 cr. From our teardown, 26 Nov 2026.</p>
- </div>
-</section>
+
 </main>
 
 <div id="hud">
@@ -340,9 +342,9 @@ const M13=[
  ['Moment 3 · First real use','blinkit-use','2 items, free delivery, ₹2 handling. Bill ₹142.','zepto-use','4 items, arrived in 13 mins, no fees. Bill ₹104.']];
 $('m13').innerHTML=M13.map(([t,bi,bl,zi,zl])=>`<div class="card a"><div class="label">${t}</div><div class="pair"><figure><span class="chip c-bk">Blinkit</span><img src="img/${bi}.jpg" alt="Blinkit: ${t}"><figcaption>${bl}</figcaption></figure><figure><span class="chip c-zp">Zepto</span><img src="img/${zi}.jpg" alt="Zepto: ${t}"><figcaption>${zl}</figcaption></figure></div></div>`).join('');
 const reasons=c=>[1,2,3].map(n=>`<div class="card quote a"><div class="label">Reason ${n}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="fill">reason</span><span class="chip ${c}">__ / 10</span></div><span class="fill blk">real quote</span><div class="who">— <span class="fill">first name</span></div></div>`).join('');
-const ST=[['Trust and reliable service','2 / 10','Orders usually arrive within the promised time. Comfortable with the service and customer support.','Rahul, 21 · 1.5 years  ·  Karan, 30 · 3 years'],['Offers and value','1 / 10','Finds the overall order value worthwhile.','Priya, 23'],['Easy to use','1 / 10','Easy ordering and smooth navigation.','Arjun, 28 · 2 years']];
+const ST=[['Trust and reliable service','2 / 10','Orders usually arrive within the promised time. Comfortable with the service and customer support.','Rahul, 21 · 1.5 years  ·  Karan, 30 · 3 years'],['Product availability','1 / 10','Finds her preferred brands on Blinkit every time.','Sneha, 25 · 1 year'],['Easy to use','1 / 10','Easy ordering and smooth navigation.','Arjun, 28 · 2 years']];
 $('stay').innerHTML=ST.map(([r,c,w,u],i)=>`<div class="card quote a"><div class="label">#${i+1} · stayed with Blinkit</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:17px">${r}</b><span class="chip c-bk">${c}</span></div><p>${w}</p><div class="who">— ${u}</div></div>`).join('');
-const SW=[['Price and offers','3 / 10','Better deals on regular items and more attractive promotional offers.','Rohan, 24  ·  Aditya, 22  ·  Vikram, 31'],['Product availability','1 / 10','Found more of her regularly bought products on Zepto.','Ananya, 27'],['Faster delivery','1 / 10','Orders consistently arrived sooner in her locality.','Neha, 26']];
+const SW=[['Offers and deals','3 / 10','Better deals on regular items and more attractive promotional offers.','Rohan, 24  ·  Aditya, 22  ·  Vikram, 31'],['Better overall experience','1 / 10','Preferred Zepto\'s interface, offers and ordering.','Vikram, 31'],['Faster delivery','1 / 10','Orders consistently arrived sooner in her locality.','Neha, 26']];
 $('switch').innerHTML=SW.map(([r,c,w,u],i)=>`<div class="card quote a"><div class="label">#${i+1} · Blinkit → Zepto</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:17px">${r}</b><span class="chip c-zp">${c}</span></div><p>${w}</p><div class="who">— ${u}</div></div>`).join('');
 $('ideas').innerHTML=[["Bring it, don't refund it",3,3,2],['Packed & Checked photo',3,2,2],['Split order',1,2,3]].map(([n,a,b,c],i)=>`<tr class="${i?'':'win'}"><td>${i?'':'✓ '}${n}</td><td>${a}</td><td>${b}</td><td>${c}</td><td>${a+b+c}</td></tr>`).join('');
 
@@ -423,24 +425,12 @@ if(hasGL){
 /* appendix charts, drawn from the teardown's published figures */
 {const C={bk:'#E5AE00',zp:'#5B2A86',im:'#A9A49A',line:'#E0DDD5',text:'#1F2632'};
 const svg=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
-/* 1: slope FY24 -> FY26 */
-{const y=v=>126-(v-18)/(50-18)*116;const L=[['Blinkit',39.7,46.6,C.bk],['Zepto',26.0,32.5,C.zp],['Instamart',34.3,20.9,C.im]];
-svg('c1',`<line x1="150" y1="6" x2="150" y2="132" stroke="${C.line}"/><line x1="390" y1="6" x2="390" y2="132" stroke="${C.line}"/><text x="150" y="146" text-anchor="middle">FY24</text><text x="390" y="146" text-anchor="middle">FY26</text>`+
-L.map(([n,a,b,c])=>`<line x1="150" y1="${y(a)}" x2="390" y2="${y(b)}" stroke="${c}" stroke-width="3"/><circle cx="150" cy="${y(a)}" r="4" fill="${c}"/><circle cx="390" cy="${y(b)}" r="4" fill="${c}"/><text class="v" x="142" y="${y(a)+4}" text-anchor="end">${n} ${a.toFixed(1)}%</text><text class="v" x="398" y="${y(b)+4}">${b.toFixed(1)}%</text>`).join(''))}
-/* 2: range dots */
-{const x=v=>95+v/4*400;const R=[['Blinkit',3.4,3.6,C.bk],['Zepto',2.4,2.6,C.zp],['Instamart',1.3,1.45,C.im]];
-svg('c2',[0,1,2,3,4].map(g=>`<line x1="${x(g)}" y1="6" x2="${x(g)}" y2="128" stroke="${C.line}"/><text x="${x(g)}" y="144" text-anchor="middle">${g}M</text>`).join('')+
-R.map(([n,a,b,c],i)=>{const yy=24+i*42;return `<text class="v" x="85" y="${yy+4}" text-anchor="end">${n}</text><line x1="${x(a)}" y1="${yy}" x2="${x(b)}" y2="${yy}" stroke="${c}" stroke-width="3"/><line x1="${x(a)}" y1="${yy-6}" x2="${x(a)}" y2="${yy+6}" stroke="${c}" stroke-width="2"/><line x1="${x(b)}" y1="${yy-6}" x2="${x(b)}" y2="${yy+6}" stroke="${c}" stroke-width="2"/><circle cx="${x((a+b)/2)}" cy="${yy}" r="5" fill="${c}"/><text class="v" x="${x(b)+10}" y="${yy+4}">${a}–${b}M</text>`}).join(''))}
-/* 3: fees, stacked where the split is published */
-{const x=v=>90+v/60*360;const rows=[['Blinkit',[[30,'Delivery'],[4,'Handling'],[20,'Small-cart']],54,C.bk],['Zepto',[[30,'Delivery']],30,C.zp],['Instamart',[[54.8,'Total']],54.8,C.im]];
-const op=[1,.55,.3];
-svg('c3',rows.map(([n,parts,t,c],i)=>{const yy=14+i*40;let acc=0;return `<text class="v" x="80" y="${yy+16}" text-anchor="end">${n}</text>`+parts.map(([v,l],j)=>{const r=`<rect x="${x(acc)}" y="${yy}" width="${x(acc+v)-x(acc)-1}" height="24" fill="${c}" opacity="${n==='Instamart'?1:op[j]}"/>`;acc+=v;return r}).join('')+`<text class="v" x="${x(t)+8}" y="${yy+16}">₹${t}</text>`}).join('')+
-`<text x="90" y="146">Blinkit split: ₹30 delivery + ₹4 handling + ₹20 small-cart</text>`)}
-/* 4: scatter */
-{const x=v=>60+(v-900)/(3200-900)*440,y=v=>26+(0-v)/20*100;const P=[['Blinkit',1425,0,C.bk],['Zepto',2140,-16,C.zp],['Instamart',1093,-15,C.im]];
-svg('c4',`<line x1="60" y1="${y(0)}" x2="500" y2="${y(0)}" stroke="${C.text}" stroke-dasharray="4 3"/><text x="64" y="${y(0)+14}">Break-even (0%)</text><line x1="${x(3000)}" y1="6" x2="${x(3000)}" y2="128" stroke="${C.text}" stroke-dasharray="4 3"/><text x="${x(3000)-4}" y="${y(-8)}" text-anchor="end">Zepto needs ~3,000</text>`+
-[1000,2000,3000].map(g=>`<text x="${x(g)}" y="146" text-anchor="middle">${g.toLocaleString('en-IN')}/day</text>`).join('')+[0,-10,-20].map(g=>`<text x="54" y="${y(g)+4}" text-anchor="end">${g}%</text>`).join('')+
-P.map(([n,a,b,c])=>`<circle cx="${x(a)}" cy="${y(b)}" r="6" fill="${c}"/><text class="v" x="${x(a)+10}" y="${y(b)+(n==='Instamart'?-8:n==='Blinkit'?-9:4)}">${n}: ${a.toLocaleString('en-IN')}, ${b}%</text>`).join(''))}
+/* simple labelled bars: one takeaway per chart */
+const bars=(id,rows,max)=>{const x0=120,W=300;svg(id,rows.map(([n,v,lab,c],i)=>{const yy=8+i*42,w=Math.max(4,Math.abs(v)/max*W);return `<text class="n" x="${x0-12}" y="${yy+22}" text-anchor="end">${n}</text><rect x="${x0}" y="${yy}" width="${w}" height="30" rx="4" fill="${c}"/><text class="v" x="${x0+w+10}" y="${yy+22}">${lab}</text>`}).join(''))};
+bars('c1',[['Blinkit',46.6,'46.6%  ▲6.9',C.bk],['Zepto',32.5,'32.5%  ▲6.5',C.zp],['Instamart',20.9,'20.9%  ▼13.4',C.im]],50);
+bars('c2',[['Blinkit',3.5,'3.4–3.6M',C.bk],['Zepto',2.5,'2.4–2.6M',C.zp],['Instamart',1.4,'1.3–1.45M',C.im]],3.6);
+bars('c3',[['Blinkit',54,'₹54',C.bk],['Zepto',30,'₹30',C.zp],['Instamart',54.8,'₹55',C.im]],55);
+bars('c4',[['Blinkit',0,'0%  break-even ✓',C.bk],['Zepto',-16,'−16%',C.zp],['Instamart',-15,'−15%',C.im]],16);
 }
 /* ---------- deck ---------- */
 const G=window.gsap,slides=[...document.querySelectorAll('.slide')],dots=$('dots');

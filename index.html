@@ -85,7 +85,15 @@ h1 .fill,h2 .fill{font-size:13px;padding:4px 9px}
 .st-bk{color:var(--bkd)}.st-zp{color:var(--zp)}
 .charts .card{padding:12px 14px;margin:0}.charts svg{display:block;width:100%;height:min(17vh,150px);margin-top:6px}
 .charts figcaption{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
-.charts text{font-family:var(--sans);font-size:11px;fill:var(--muted)}.charts text.v{font-weight:600;fill:var(--text);font-size:11.5px}
+.charts text{font-family:var(--sans);font-size:12px;fill:var(--muted)}.charts text.v{font-weight:600;fill:var(--text);font-size:13px}
+.rival{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:6px 0 18px;max-width:1000px}
+.rival .side{padding:clamp(18px,2.6vw,30px) clamp(22px,3vw,40px);min-height:clamp(150px,22vh,210px);display:flex;flex-direction:column;justify-content:space-between}
+.rival .sbk{background:var(--bk);color:#1F2632;clip-path:polygon(0 0,100% 0,93% 100%,0 100%);border-radius:10px 0 0 10px}
+.rival .szp{background:var(--zp);color:#fff;clip-path:polygon(7% 0,100% 0,100% 100%,0 100%);border-radius:0 10px 10px 0;text-align:right;align-items:flex-end;margin-left:-3%}
+.rival .nm{font-size:clamp(46px,6.6vw,96px);font-weight:700;letter-spacing:-.04em;line-height:.95}
+.rival .st{font-family:var(--mono);font-size:clamp(12px,1vw,14px);letter-spacing:.02em;line-height:1.5;margin-top:10px;opacity:.92}
+.rival .st b{font-family:var(--sans);font-size:clamp(16px,1.4vw,20px)}
+.rival .vsx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);width:clamp(64px,6vw,86px);height:clamp(64px,6vw,86px);border-radius:50%;background:#1F2632;color:#fff;display:grid;place-items:center;font-weight:700;font-size:clamp(22px,2.2vw,30px);letter-spacing:.02em;border:5px solid var(--bg);box-shadow:0 12px 24px -10px rgba(0,0,0,.5);z-index:2}
 .risk{border:2px solid var(--rust);background:rgba(169,80,63,.04)}
 .risk h3{color:var(--rust)}
 
@@ -149,13 +157,12 @@ h1 .fill,h2 .fill{font-size:13px;padding:4px 9px}
 <section class="slide" data-cam="0">
  <div class="inner">
   <div class="kicker a">Pair 006 · Team Stark Protocol</div>
-  <h1 class="a">When an item goes missing,<br>users want <span class="hl">the item, not a refund.</span></h1>
-  <p class="lead a" style="margin-top:20px"><b class="bk">Blinkit</b> and <b class="zp">Zepto</b> both refund a missing item. We talked to 10 real users to find the moment people decide to stay or switch, and designed one change that keeps them.</p>
-  <div class="meta a">
-   <div><div class="label">Pair</div><div>Blinkit vs Zepto</div></div>
-   <div><div class="label">Users</div><div>10 · 5 stayed, 5 switched</div></div>
-   <div><div class="label">Our change</div><div>Bring it, don't refund it</div></div>
+  <div class="rival a" role="img" aria-label="Blinkit versus Zepto">
+   <div class="side sbk"><div class="nm">Blinkit</div><div class="st"><b>2,751</b> dark stores<br><b>3.4–3.6M</b> orders a day</div></div>
+   <div class="vsx">VS</div>
+   <div class="side szp"><div class="nm">Zepto</div><div class="st"><b>1,139</b> dark stores<br><b>2.4–2.6M</b> orders a day</div></div>
   </div>
+  <p class="lead a" style="margin-top:20px"><b class="bk">Blinkit</b> and <b class="zp">Zepto</b> both refund a missing item. We talked to 10 real users to find the moment people decide to stay or switch, and designed one change that keeps them.</p>
   <div class="callout a"><b>First in India?</b><span>We couldn't find a 10-minute app doing this yet.</span></div>
   <div class="a" style="margin-top:22px"><div class="label">Team</div><div class="team" style="gap:22px;font-weight:600;font-size:15.5px"><span>Seimon Nama</span><span>Lokshit Tuteja</span><span>Pranav Talwar</span><span>Kartikey Trivedi</span><span>Anshika Goyal</span></div></div>
  </div>
